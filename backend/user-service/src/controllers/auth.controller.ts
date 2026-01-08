@@ -3,9 +3,11 @@ import bcrypt from 'bcryptjs'
 import jwt, { SignOptions } from 'jsonwebtoken'
 import { query } from '../db/init'
 
-const JWT_SECRET: string = process.env.JWT_SECRET || 'your-secret-key'
+const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-key-change-in-production'
+if (!process.env.JWT_SECRET) {
+  console.warn('WARNING: JWT_SECRET not set. Using default for development.')
+}
 const JWT_EXPIRES_IN: string = process.env.JWT_EXPIRES_IN || '7d'
-
 export const register = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { email, password, firstName, lastName, phone } = req.body
@@ -149,14 +151,13 @@ export const forgotPassword = async (req: Request, res: Response, next: NextFunc
       [otp, expiresAt, email]
     )
 
-    // Mock Send OTP (Log to console)
-    console.log(`[MOCK OTP] Sending OTP ${otp} to ${email}`)
+    // In production, integrate with an email service (e.g., SendGrid, AWS SES)
+    // await emailService.sendOtp(email, otp)
 
-    // Return OTP in response for testing purposes (REMOVE IN PRODUCTION)
+    // For now, we just simulate success without leaking the OTP
     res.json({
       success: true,
-      message: 'OTP sent successfully',
-      debug_otp: otp
+      message: 'OTP sent successfully'
     })
   } catch (error) {
     next(error)

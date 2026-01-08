@@ -6,11 +6,24 @@ interface AuthRequest extends Request {
     user?: any
 }
 
-// Initialize Razorpay with test keys (replace with real keys in production)
-const razorpay = new Razorpay({
-    key_id: process.env.RAZORPAY_KEY_ID || 'rzp_test_placeholder_key_id',
-    key_secret: process.env.RAZORPAY_KEY_SECRET || 'placeholder_key_secret'
-})
+// Razorpay will be initialized lazily when payment features are used
+const razorpayKeyId = process.env.RAZORPAY_KEY_ID
+const razorpayKeySecret = process.env.RAZORPAY_KEY_SECRET
+let razorpay: Razorpay | null = null
+
+const getRazorpay = () => {
+    if (!razorpay) {
+        if (!razorpayKeyId || !razorpayKeySecret) {
+            throw new Error('Razorpay keys not configured. Set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET environment variables.')
+        }
+        razorpay = new Razorpay({
+            key_id: razorpayKeyId,
+            key_secret: razorpayKeySecret
+        })
+    }
+    return razorpay
+}
+
 
 // Create Razorpay payment order
 export const createPaymentOrder = async (req: any, res: Response) => {
@@ -24,7 +37,7 @@ export const createPaymentOrder = async (req: any, res: Response) => {
             payment_capture: 1 // Auto capture payment
         }
 
-        const order = await razorpay.orders.create(options)
+        const order = await getRazorpay().orders.create(options)
 
         res.json({
             success: true,
@@ -45,7 +58,7 @@ export const verifyPayment = async (req: any, res: Response) => {
         const body = razorpay_order_id + "|" + razorpay_payment_id
 
         const expectedSignature = crypto
-            .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET || 'placeholder_key_secret')
+            .createHmac('sha256', razorpayKeySecret || '')
             .update(body.toString())
             .digest('hex')
 
@@ -75,7 +88,7 @@ export const getPaymentDetails = async (req: any, res: Response) => {
     try {
         const { payment_id } = req.params
 
-        const payment = await razorpay.payments.fetch(payment_id)
+        const payment = await getRazorpay().payments.fetch(payment_id)
 
         res.json({ success: true, data: payment })
     } catch (error: any) {

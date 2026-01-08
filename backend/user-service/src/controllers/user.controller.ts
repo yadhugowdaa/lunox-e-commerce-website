@@ -70,6 +70,11 @@ export const changePassword = async (req: Request, res: Response, next: NextFunc
     const userId = (req as any).userId
     const { currentPassword, newPassword } = req.body
 
+    // Validate new password
+    if (!newPassword || newPassword.length < 8) {
+      return res.status(400).json({ error: 'New password must be at least 8 characters long' })
+    }
+
     // Get current password
     const result = await query('SELECT password FROM users WHERE id = $1', [userId])
     const user = result.rows[0]
@@ -79,6 +84,7 @@ export const changePassword = async (req: Request, res: Response, next: NextFunc
     if (!isValid) {
       return res.status(400).json({ error: 'Current password is incorrect' })
     }
+
 
     // Hash new password
     const hashedPassword = await bcrypt.hash(newPassword, 10)

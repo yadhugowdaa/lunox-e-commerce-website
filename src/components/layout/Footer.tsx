@@ -132,12 +132,12 @@ const Footer = () => {
   return (
     <footer className="bg-white relative z-20">
       {/* Footer Text Banner */}
-      <div className="bg-white py-8 border-t border-gray-200">
-        <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-sm font-normal uppercase tracking-wide mb-2">
-            Feel The Luxury Of Premium Streetwear With LUNOX - Best Unisex Clothing Brand In India
+      <div className="bg-white py-4 sm:py-8 border-t border-gray-200">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4">
+          <h2 className="text-xs sm:text-sm font-normal uppercase tracking-wide mb-2">
+            Feel The Luxury Of Premium Streetwear With LUNOX
           </h2>
-          <p className="text-xs text-gray-600 leading-relaxed font-normal">
+          <p className="text-[10px] sm:text-xs text-gray-600 leading-relaxed font-normal">
             READ MORE...
           </p>
         </div>
@@ -194,34 +194,34 @@ const Footer = () => {
       )}
 
       {/* Main Footer Content */}
-      <div className="bg-[#F5F5F5] py-16">
-        <div className="max-w-7xl mx-auto px-4">
+      <div className="bg-[#F5F5F5] py-8 sm:py-16">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4">
           <div className="flex flex-col md:flex-row justify-between items-start">
             {/* Left Side: Logo & Copyright */}
-            <div className="mb-12 md:mb-0">
-              <Link href="/" className="inline-block mb-8">
+            <div className="mb-8 md:mb-0">
+              <Link href="/" className="inline-block mb-4 sm:mb-8">
                 <Image
                   src="/bluorng-assets/cdn/lunox-logo.jpg"
                   alt="Lunox"
                   width={240}
                   height={96}
-                  className="h-24 w-auto mix-blend-multiply"
+                  className="h-16 sm:h-24 w-auto mix-blend-multiply"
                 />
               </Link>
-              <p className="text-[10px] text-gray-500 uppercase tracking-wider">
-                © {currentYear} LUNOX RETAIL PRIVATE LIMITED, ALL RIGHTS RESERVED.
+              <p className="text-[9px] sm:text-[10px] text-gray-500 uppercase tracking-wider">
+                © {currentYear} LUNOX RETAIL PVT LTD
               </p>
             </div>
 
-            {/* Right Side: Help & Company (Text Only) */}
-            <div className="flex space-x-16 md:space-x-32">
+            {/* Right Side: Help & Company */}
+            <div className="grid grid-cols-2 gap-8 sm:flex sm:space-x-16 md:space-x-32">
               {/* Help */}
               <div>
-                <h4 className="text-xs font-bold mb-6 uppercase tracking-widest text-gray-900">Help</h4>
-                <ul className="space-y-3">
+                <h4 className="text-[10px] sm:text-xs font-bold mb-4 sm:mb-6 uppercase tracking-widest text-gray-900">Help</h4>
+                <ul className="space-y-2 sm:space-y-3">
                   {footerLinks.help.map((link) => (
                     <li key={link.name}>
-                      <span className="text-[11px] text-gray-500 uppercase tracking-wider cursor-default">
+                      <span className="text-[10px] sm:text-[11px] text-gray-500 uppercase tracking-wider cursor-default">
                         {link.name}
                       </span>
                     </li>
@@ -231,11 +231,11 @@ const Footer = () => {
 
               {/* Company */}
               <div>
-                <h4 className="text-xs font-bold mb-6 uppercase tracking-widest text-gray-900">Company</h4>
-                <ul className="space-y-3">
+                <h4 className="text-[10px] sm:text-xs font-bold mb-4 sm:mb-6 uppercase tracking-widest text-gray-900">Company</h4>
+                <ul className="space-y-2 sm:space-y-3">
                   {footerLinks.company.map((link) => (
                     <li key={link.name}>
-                      <span className="text-[11px] text-gray-500 uppercase tracking-wider cursor-default">
+                      <span className="text-[10px] sm:text-[11px] text-gray-500 uppercase tracking-wider cursor-default">
                         {link.name}
                       </span>
                     </li>
@@ -248,15 +248,15 @@ const Footer = () => {
       </div>
 
       {/* Connect Bar */}
-      <div className="bg-black text-white py-4">
-        <div className="max-w-7xl mx-auto px-4 flex justify-between items-center">
-          <span className="text-xs font-bold uppercase tracking-widest">Connect</span>
-          <div className="flex items-center space-x-8">
+      <div className="bg-black text-white py-3 sm:py-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-0">
+          <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest">Connect</span>
+          <div className="flex items-center space-x-4 sm:space-x-8">
             <a
               href="https://instagram.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-bold uppercase tracking-widest hover:text-gray-300 transition-colors"
+              className="text-[10px] sm:text-xs font-bold uppercase tracking-widest hover:text-gray-300 transition-colors"
             >
               Instagram
             </a>
@@ -264,7 +264,7 @@ const Footer = () => {
               href="https://youtube.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-bold uppercase tracking-widest hover:text-gray-300 transition-colors"
+              className="text-[10px] sm:text-xs font-bold uppercase tracking-widest hover:text-gray-300 transition-colors"
             >
               Youtube
             </a>
@@ -272,7 +272,7 @@ const Footer = () => {
               href="https://linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-bold uppercase tracking-widest hover:text-gray-300 transition-colors"
+              className="text-[10px] sm:text-xs font-bold uppercase tracking-widest hover:text-gray-300 transition-colors"
             >
               Linkedin
             </a>
@@ -280,7 +280,7 @@ const Footer = () => {
               href="https://whatsapp.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-bold uppercase tracking-widest hover:text-gray-300 transition-colors"
+              className="text-[10px] sm:text-xs font-bold uppercase tracking-widest hover:text-gray-300 transition-colors"
             >
               Whatsapp
             </a>
@@ -289,9 +289,9 @@ const Footer = () => {
       </div>
 
       {/* Popular Searches */}
-      <div className="bg-[#F5F5F5] py-12 border-t border-gray-200">
-        <div className="max-w-7xl mx-auto px-4">
-          <h3 className="text-xs font-bold uppercase tracking-widest mb-6 text-gray-900">Popular Searches</h3>
+      <div className="bg-[#F5F5F5] py-8 sm:py-12 border-t border-gray-200">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4">
+          <h3 className="text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-4 sm:mb-6 text-gray-900">Popular Searches</h3>
 
           <div className="space-y-4">
             {/* Shop By Category */}

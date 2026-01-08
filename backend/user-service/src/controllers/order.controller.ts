@@ -20,12 +20,6 @@ export const createOrder = async (req: AuthRequest, res: Response) => {
             status
         } = req.body
 
-        // Log incoming data
-        console.log('===== CREATE ORDER =====')
-        console.log('user_id:', user_id, typeof user_id)
-        console.log('order_number:', order_number, typeof order_number)
-        console.log('total_amount:', total_amount)
-
         // Validate
         if (!user_id || !order_number || !items || items.length === 0 || !total_amount) {
             return res.status(400).json({
@@ -40,8 +34,6 @@ export const createOrder = async (req: AuthRequest, res: Response) => {
         if (!orderNumberStr.startsWith('ORD-')) {
             orderNumberStr = `ORD-${orderNumberStr}`
         }
-
-        console.log('Converted - userIdInt:', userIdInt, 'orderNumberStr:', orderNumberStr)
 
         // Insert order
         const orderResult = await query(
@@ -88,7 +80,6 @@ export const createOrder = async (req: AuthRequest, res: Response) => {
             }
         }
 
-        console.log('Order created successfully:', order.id)
         res.json({ success: true, data: order, message: 'Order placed successfully' })
     } catch (error: any) {
         console.error('Error creating order:', error)
@@ -133,6 +124,7 @@ export const getUserOrders = async (req: AuthRequest, res: Response) => {
 export const getOrder = async (req: AuthRequest, res: Response) => {
     try {
         const { id } = req.params
+        const userId = req.user?.id
 
         const orderResult = await query(
             `SELECT o.*, 
@@ -149,9 +141,9 @@ export const getOrder = async (req: AuthRequest, res: Response) => {
         ) as items
       FROM orders o
       LEFT JOIN order_items oi ON o.id = oi.order_id
-      WHERE o.id = $1
+      WHERE o.id = $1 AND o.user_id = $2
       GROUP BY o.id`,
-            [id]
+            [id, userId]
         )
 
         if (orderResult.rows.length === 0) {
@@ -164,3 +156,4 @@ export const getOrder = async (req: AuthRequest, res: Response) => {
         res.status(500).json({ success: false, error: error.message })
     }
 }
+

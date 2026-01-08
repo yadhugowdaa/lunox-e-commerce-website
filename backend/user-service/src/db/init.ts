@@ -25,10 +25,13 @@ export const initDatabase = async () => {
         avatar VARCHAR(500),
         role VARCHAR(20) DEFAULT 'customer',
         is_verified BOOLEAN DEFAULT FALSE,
+        otp_code VARCHAR(6),
+        otp_expires_at TIMESTAMP,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `)
+
 
     // Addresses table
     await pool.query(`
@@ -59,12 +62,27 @@ export const initDatabase = async () => {
         description TEXT,
         price DECIMAL(10,2) NOT NULL,
         category VARCHAR(100),
-        collection TEXT[], -- Changed to array to support multiple collections
+        collection TEXT[],
         stock INTEGER DEFAULT 0,
         is_active BOOLEAN DEFAULT true,
+        details JSONB DEFAULT '[]',
+        shipping JSONB DEFAULT '[]',
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
+    `)
+
+    // Add missing columns if they don't exist (for existing databases)
+    await pool.query(`
+      DO $$ 
+      BEGIN
+        IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'products' AND column_name = 'details') THEN
+          ALTER TABLE products ADD COLUMN details JSONB DEFAULT '[]';
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'products' AND column_name = 'shipping') THEN
+          ALTER TABLE products ADD COLUMN shipping JSONB DEFAULT '[]';
+        END IF;
+      END $$;
     `)
 
     // Product colors table (for color variants)

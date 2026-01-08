@@ -230,8 +230,8 @@ export default function Header() {
 
         {/* Main Header */}
         <div className="w-full border-b border-black">
-          <div className="max-w-[1600px] mx-auto px-6">
-            <div className="flex items-center justify-between h-16">
+          <div className="max-w-[1600px] mx-auto px-3 sm:px-4 md:px-6">
+            <div className="flex items-center justify-between h-14 md:h-16">
               {/* Mobile Menu Button */}
               <button
                 onClick={() => setIsMobileMenuOpen(true)}
@@ -248,7 +248,7 @@ export default function Header() {
                   alt="Lunox"
                   width={180}
                   height={72}
-                  className="h-12 w-auto mix-blend-multiply"
+                  className="h-8 sm:h-10 md:h-12 w-auto mix-blend-multiply"
                   priority
                 />
               </Link>
@@ -278,28 +278,41 @@ export default function Header() {
               </div>
 
               {/* Right Icons */}
-              <div className="flex items-center space-x-6">
-                <button className="text-xs font-medium uppercase tracking-wider hover:text-gray-600">
+              <div className="flex items-center space-x-2 sm:space-x-4 md:space-x-6">
+                <button className="hidden sm:block text-xs font-medium uppercase tracking-wider hover:text-gray-600">
                   SEARCH
+                </button>
+                <button className="sm:hidden p-2 hover:bg-gray-100 rounded-md">
+                  <HiSearch className="h-5 w-5" />
                 </button>
 
                 {!isAuthenticated ? (
-                  <Link href="/login" className="text-xs font-medium uppercase tracking-wider hover:text-gray-600">
-                    LOGIN
-                  </Link>
+                  <>
+                    <Link href="/login" className="hidden sm:block text-xs font-medium uppercase tracking-wider hover:text-gray-600">
+                      LOGIN
+                    </Link>
+                    <Link href="/login" className="sm:hidden p-2 hover:bg-gray-100 rounded-md">
+                      <HiUser className="h-5 w-5" />
+                    </Link>
+                  </>
                 ) : (
-                  <Link href="/account" className="text-xs font-medium uppercase tracking-wider hover:text-gray-600">
-                    ACCOUNT
-                  </Link>
+                  <>
+                    <Link href="/account" className="hidden sm:block text-xs font-medium uppercase tracking-wider hover:text-gray-600">
+                      ACCOUNT
+                    </Link>
+                    <Link href="/account" className="sm:hidden p-2 hover:bg-gray-100 rounded-md">
+                      <HiUser className="h-5 w-5" />
+                    </Link>
+                  </>
                 )}
 
                 <button
-                  className="p-2 hover:text-gray-600 transition-colors relative"
+                  className="p-1 sm:p-2 hover:text-gray-600 transition-colors relative"
                   onClick={() => setIsCartOpen(true)}
                   aria-label="Cart"
                 >
-                  <div className="w-6 h-8 bg-black rounded-sm flex items-center justify-center">
-                    <span className="text-white text-[10px] font-bold">
+                  <div className="w-5 h-7 sm:w-6 sm:h-8 bg-black rounded-sm flex items-center justify-center">
+                    <span className="text-white text-[9px] sm:text-[10px] font-bold">
                       {isMounted ? totalItems : 0}
                     </span>
                   </div>

@@ -163,20 +163,20 @@ export default function Home() {
           }}
         >
           {heroContent?.title && (
-            <h1 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">
+            <h1 className="text-2xl sm:text-4xl md:text-6xl font-bold mb-2 sm:mb-4 tracking-tight px-2">
               {heroContent.title}
             </h1>
           )}
 
           {heroContent?.subtitle && (
-            <p className="text-lg md:text-xl mb-8 tracking-wide">
+            <p className="text-sm sm:text-lg md:text-xl mb-4 sm:mb-8 tracking-wide px-4">
               {heroContent.subtitle}
             </p>
           )}
 
           <Link
             href={heroContent?.button_link || '/collections/all-products'}
-            className="px-8 py-3 border text-sm font-normal uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-300"
+            className="px-6 sm:px-8 py-2 sm:py-3 border text-xs sm:text-sm font-normal uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-300"
             style={{
               borderColor: heroContent?.text_color || '#FFFFFF',
               color: heroContent?.text_color || '#FFFFFF'
@@ -191,15 +191,15 @@ export default function Home() {
       <div className="relative z-10 bg-[#fafafa]" style={{ marginTop: '100vh' }}>
 
         {/* Latest Drop Section */}
-        <section className="py-6 bg-[#fafafa]">
-          <div className="max-w-[1600px] mx-auto px-6">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-[10px] font-semibold uppercase tracking-wider">
+        <section className="py-4 sm:py-6 bg-[#fafafa]">
+          <div className="max-w-[1600px] mx-auto px-3 sm:px-4 md:px-6">
+            <div className="flex items-center justify-between mb-3 sm:mb-4">
+              <h2 className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider">
                 Latest Drop
               </h2>
               <Link
                 href="/collections/new-in"
-                className="text-[10px] font-semibold uppercase tracking-wider hover:underline"
+                className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider hover:underline"
               >
                 Discover More
               </Link>
@@ -214,7 +214,7 @@ export default function Home() {
                 ))}
               </div>
             ) : products.length > 0 ? (
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4">
                 {products.map((product) => (
                   <Link
                     key={product._id}
@@ -228,11 +228,11 @@ export default function Home() {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
-                    <div className="p-3 bg-white">
-                      <h3 className="text-[10px] font-semibold uppercase tracking-wide mb-1">
+                    <div className="p-2 sm:p-3 bg-white">
+                      <h3 className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wide mb-1 line-clamp-2">
                         {product.name}
                       </h3>
-                      <p className="text-[10px] font-normal">
+                      <p className="text-[9px] sm:text-[10px] font-normal">
                         RS. {product.price.toLocaleString()}
                       </p>
                     </div>
@@ -262,15 +262,15 @@ export default function Home() {
 
 
         {/* More From Lunox Section */}
-        <section className="py-6 bg-[#fafafa]">
-          <div className="max-w-[1600px] mx-auto px-6">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-[10px] font-semibold uppercase tracking-wider">
+        <section className="py-4 sm:py-6 bg-[#fafafa]">
+          <div className="max-w-[1600px] mx-auto px-3 sm:px-4 md:px-6">
+            <div className="flex items-center justify-between mb-3 sm:mb-4">
+              <h2 className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider">
                 More From Lunox
               </h2>
               <Link
                 href="/collections/bestsellers"
-                className="text-[10px] font-semibold uppercase tracking-wider hover:underline"
+                className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider hover:underline"
               >
                 Discover More
               </Link>
@@ -285,7 +285,7 @@ export default function Home() {
                 ))}
               </div>
             ) : moreProducts.length > 0 ? (
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4">
                 {moreProducts.map((product) => (
                   <Link
                     key={product._id}
@@ -299,11 +299,11 @@ export default function Home() {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
-                    <div className="p-3 bg-white">
-                      <h3 className="text-[10px] font-semibold uppercase tracking-wide mb-1">
+                    <div className="p-2 sm:p-3 bg-white">
+                      <h3 className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wide mb-1 line-clamp-2">
                         {product.name}
                       </h3>
-                      <p className="text-[10px] font-normal">
+                      <p className="text-[9px] sm:text-[10px] font-normal">
                         RS. {product.price.toLocaleString()}
                       </p>
                     </div>

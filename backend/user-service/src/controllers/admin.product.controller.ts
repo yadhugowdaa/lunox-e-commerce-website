@@ -158,12 +158,6 @@ export const updateProduct = async (req: AuthRequest, res: Response) => {
     const { id } = req.params
     const { name, slug, description, price, category, collection, stock, is_active, sizes, images, details, shipping } = req.body
 
-    console.log('===== UPDATE PRODUCT =====')
-    console.log('Product ID:', id)
-    console.log('Images received:', JSON.stringify(images, null, 2))
-    console.log('Images is array?', Array.isArray(images))
-    console.log('Images length:', images?.length)
-
     const result = await query(
       `UPDATE products 
        SET name = $1, slug = $2, description = $3, price = $4, 
@@ -195,26 +189,18 @@ export const updateProduct = async (req: AuthRequest, res: Response) => {
 
     // Update images if provided
     if (images && Array.isArray(images)) {
-      console.log('🎨 Updating images for product', id)
       // Delete existing images
       await query('DELETE FROM product_images WHERE product_id = $1', [id])
-      console.log('✅ Deleted old images')
 
       // Insert new images
       for (let i = 0; i < images.length; i++) {
         const img = images[i]
-        console.log(`📸 Inserting image ${i + 1}:`, img)
         await query(
-          'INSERT INTO product_images (product_id, image_url, is_primary, display_order) VALUES ($1, $2, $3, $4)',
+          'INSERT INTO product_images (product_id, image_url, is_primary, order_index) VALUES ($1, $2, $3, $4)',
           [id, img.image_url, img.is_primary || false, i]
         )
       }
-      console.log('✅ Inserted', images.length, 'new images')
-    } else {
-      console.log('⚠️ No images to update (images:', images, ')')
     }
-
-    console.log('===== UPDATE COMPLETE =====')
     res.json({ success: true, data: result.rows[0] })
   } catch (error: any) {
     console.error('❌ Error updating product:', error)

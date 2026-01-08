@@ -40,7 +40,7 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok', service: 'user-service' })
 })
 
-// Admin setup endpoint (one-time use)
+// Admin setup endpoint (one-time use) - Disable after creating your admin account
 app.post('/api/setup-admin', createAdminUser)
 
 // Routes

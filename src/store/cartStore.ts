@@ -24,7 +24,7 @@ export const useCartStore = create<CartStore>()(
   persist(
     (set, get) => ({
       items: [],
-      
+
       addItem: (item) => {
         const items = get().items
         const existingItem = items.find(
@@ -42,7 +42,7 @@ export const useCartStore = create<CartStore>()(
         } else {
           const newItem: CartItem = {
             ...item,
-            id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
+            id: `${Date.now()}-${Math.random().toString(36).substring(2, 11)}`
           }
           set({
             items: [...items, newItem],
@@ -51,11 +51,11 @@ export const useCartStore = create<CartStore>()(
       },
 
       removeItem: (productId, size) => {
-        set({ 
-          items: get().items.filter((item) => 
-            !(item.name === productId || item.id === productId) || 
+        set({
+          items: get().items.filter((item) =>
+            !(item.name === productId || item.id === productId) ||
             (size && item.size !== size)
-          ) 
+          )
         })
       },
 
@@ -66,8 +66,8 @@ export const useCartStore = create<CartStore>()(
         }
         set({
           items: get().items.map((item) =>
-            (item.id === productId || item.name === productId) && 
-            (!size || item.size === size)
+            (item.id === productId || item.name === productId) &&
+              (!size || item.size === size)
               ? { ...item, quantity }
               : item
           ),
@@ -95,8 +95,8 @@ export const useCartStore = create<CartStore>()(
         }
         return {
           getItem: () => null,
-          setItem: () => {},
-          removeItem: () => {},
+          setItem: () => { },
+          removeItem: () => { },
         }
       }),
     }
