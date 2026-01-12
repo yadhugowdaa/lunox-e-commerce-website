@@ -42,7 +42,6 @@ export const createAdminUser = async (req: Request, res: Response) => {
         password: 'admin123'
       }
     })
-
   } catch (error: any) {
     res.status(500).json({ error: error.message })
   }

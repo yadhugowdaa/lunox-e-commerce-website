@@ -8,6 +8,7 @@ if (!process.env.JWT_SECRET) {
   console.warn('WARNING: JWT_SECRET not set. Using default for development.')
 }
 const JWT_EXPIRES_IN: string = process.env.JWT_EXPIRES_IN || '7d'
+
 export const register = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { email, password, firstName, lastName, phone } = req.body
